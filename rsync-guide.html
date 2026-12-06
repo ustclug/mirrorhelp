@@ -3716,6 +3716,17 @@ HTTP / HTTPS 协议从站点大规模同步数据。
 <h3 id="frequency-limit">同步频率限制<a class="headerlink" href="#frequency-limit" title="Permanent link">&para;</a></h3>
 <p>请使用 cron 等定时任务方式管理后台同步，且每个仓库的同步任务不宜超过<strong>每天一次</strong>（ubuntu 等热门仓库可接受的最高频率为每 6 小时一次）。</p>
 <p>请勿编写类似于 <code>while true; rsync ...; done</code> 的脚本，我们会随时封禁超出必要频率的 rsync 请求。</p>
+<div class="admonition warning">
+<p class="admonition-title">关于 debmirror</p>
+<p>如果使用 debmirror 部分同步 Ubuntu / Debian 仓库（例如只同步某个版本或某种架构的软件包），请增大 <code>--rsync-batch</code> 参数，并在调用 rsync 之前添加数秒的延迟，否则有可能会因为高频率访问被自动封禁。</p>
+<div class="highlight"><span class="filename">wrapper/rsync</span><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="ch">#!/bin/sh</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>sleep<span class="w"> </span><span class="m">5</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="nb">exec</span><span class="w"> </span>/usr/bin/rsync<span class="w"> </span><span class="s2">"</span><span class="nv">$@</span><span class="s2">"</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>chmod<span class="w"> </span>+x<span class="w"> </span>wrapper/rsync
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="nv">PATH</span><span class="o">=</span><span class="s2">"</span><span class="k">$(</span><span class="nb">pwd</span><span class="k">)</span><span class="s2">/wrapper/:</span><span class="nv">$PATH</span><span class="s2">"</span><span class="w"> </span>debmirror<span class="w"> </span>...
+</code></pre></div>
+</div>
 <h3 id="connection-limit">连接数限制<a class="headerlink" href="#connection-limit" title="Permanent link">&para;</a></h3>
 <p>为避免占用服务器过多资源，我们对 Rsync 连接数做出了限制。
 目前的限制为：</p>
