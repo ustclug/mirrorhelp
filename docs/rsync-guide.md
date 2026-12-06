@@ -48,6 +48,21 @@ rsync -avH rsync://rsync.mirrors.ustc.edu.cn/ustclug/ /srv/repo/ustclug/
 
 请勿编写类似于 `while true; rsync ...; done` 的脚本，我们会随时封禁超出必要频率的 rsync 请求。
 
+!!! warning "关于 debmirror"
+
+    如果使用 debmirror 部分同步 Ubuntu / Debian 仓库（例如只同步某个版本或某种架构的软件包），请增大 `--rsync-batch` 参数，并在调用 rsync 之前添加数秒的延迟，否则有可能会因为高频率访问被自动封禁。
+
+    ```sh title="wrapper/rsync"
+    #!/bin/sh
+    sleep 5
+    exec /usr/bin/rsync "$@"
+    ```
+
+    ```sh
+    chmod +x wrapper/rsync
+    PATH="$(pwd)/wrapper/:$PATH" debmirror ...
+    ```
+
 ### 连接数限制 {#connection-limit}
 
 为避免占用服务器过多资源，我们对 Rsync 连接数做出了限制。
