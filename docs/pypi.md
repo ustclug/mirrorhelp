@@ -75,6 +75,12 @@ uv pip install --default-index https://mirrors.ustc.edu.cn/pypi/simple <package>
     default = true
     ```
 
+    !!! warning "设置 index 会改变 `uv.lock` 的内容"
+
+        详见 <https://github.com/astral-sh/uv/issues/9056> 与 <https://github.com/astral-sh/uv/issues/6349>。
+
+        一个临时的绕过方法是，在需要将 `uv.lock` commit 到版本管理工具之前执行 `UV_INDEX=https://pypi.org/simple uv lock --refresh`，来还原 `uv.lock` 中的信息。
+
 === "pyproject.toml (< v0.13.10)"
 
     ```toml
@@ -84,6 +90,12 @@ uv pip install --default-index https://mirrors.ustc.edu.cn/pypi/simple <package>
     default = true
     ```
 
+    !!! warning "设置 index 会改变 `uv.lock` 的内容"
+
+        详见 <https://github.com/astral-sh/uv/issues/9056> 与 <https://github.com/astral-sh/uv/issues/6349>。
+
+        一个临时的绕过方法是，在需要将 `uv.lock` commit 到版本管理工具之前执行 `UV_INDEX=https://pypi.org/simple uv lock --refresh`，来还原 `uv.lock` 中的信息。
+
 **全局配置**：修改全局配置文件 `~/.config/uv/uv.toml`（Linux/macOS）或 `%AppData%\uv\uv.toml`（Windows），内容同上。
 
 详情可参考 [uv 官方文档](https://docs.astral.sh/uv/concepts/configuration-files/)。
@@ -91,12 +103,6 @@ uv pip install --default-index https://mirrors.ustc.edu.cn/pypi/simple <package>
 !!! info "python-build-standalone 镜像"
 
     我们提供了 python-build-standalone 的镜像，详情请见 [github-release 帮助](./github-release.md#python-build-standalone)。
-
-!!! warning "设置 index 会改变 `uv.lock` 的内容"
-
-    详见 <https://github.com/astral-sh/uv/issues/9056> 与 <https://github.com/astral-sh/uv/issues/6349>。
-
-    一个临时的绕过方法是，在需要将 `uv.lock` commit 到版本管理工具之前执行 `UV_INDEX=https://pypi.org/simple uv lock --refresh`，来还原 `uv.lock` 中的信息。
 
 ## 同步方式
 
