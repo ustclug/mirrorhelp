@@ -36,18 +36,50 @@ uv pip install --default-index https://mirrors.ustc.edu.cn/pypi/simple <package>
 
 **项目配置**：修改项目根目录下的 `uv.toml` 或 `pyproject.toml`：
 
-=== "uv.toml"
+=== "uv.toml (>= v0.13.10)"
 
     ```toml
     [[index]]
+    name = "pypi"
+    url = "https://pypi.org/simple"
+    default = true
+
+    [[proxy-index]]
+    name = "ustc"
+    url = "https://mirrors.ustc.edu.cn/pypi/simple"
+    artifact-base-url = "https://mirrors.ustc.edu.cn/pypi/packages"
+    proxy-for = "pypi"
+    ```
+
+=== "pyproject.toml (>= v0.13.10)"
+
+    ```toml
+    [[tool.uv.index]]
+    name = "pypi"
+    url = "https://pypi.org/simple"
+    default = true
+
+    [[tool.uv.proxy-index]]
+    name = "ustc"
+    url = "https://mirrors.ustc.edu.cn/pypi/simple"
+    artifact-base-url = "https://mirrors.ustc.edu.cn/pypi/packages"
+    proxy-for = "pypi"
+    ```
+
+=== "uv.toml (< v0.13.10)"
+
+    ```toml
+    [[index]]
+    name = "ustc"
     url = "https://mirrors.ustc.edu.cn/pypi/simple"
     default = true
     ```
 
-=== "pyproject.toml"
+=== "pyproject.toml (< v0.13.10)"
 
     ```toml
     [[tool.uv.index]]
+    name = "ustc"
     url = "https://mirrors.ustc.edu.cn/pypi/simple"
     default = true
     ```
